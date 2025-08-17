@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="images">
+  <h2>Generador de Imágenes (IA Open Source)</h2>
+  <p class="tagline">Modelo por defecto: <code>stabilityai/stable-diffusion-2-1</code> (OpenRAIL++). Opción rápida: <code>stabilityai/sd-turbo</code>.</p>
+  <div class="img-form">
+    <label>Prompt (descripción)<br>
+      <textarea id="prompt" rows="4" placeholder="fine line tattoo stencil of a geometric mandala, blackwork, high detail, clean lines"></textarea>
+    </label>
+    <label>Negative prompt<br>
+      <input id="negative" type="text" placeholder="blurry, extra fingers, low quality, artifacts">
+    </label>
+
+    <div class="grid-3">
+      <label>Pasos <input id="steps" type="number" min="1" max="50" value="25"></label>
+      <label>Guidance <input id="guidance" type="number" step="0.5" min="0" max="14" value="7.0"></label>
+      <label>Semilla <input id="seed" type="number" placeholder="(opcional)"></label>
+    </div>
+
+    <div class="grid-3">
+      <label>Ancho <input id="width" type="number" value="512"></label>
+      <label>Alto <input id="height" type="number" value="512"></label>
+      <label><input id="fast" type="checkbox"> Turbo (rápido, calidad menor)</label>
+    </div>
+
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+  <button id="gen-btn">Generar</button>
+  <button id="gen-job-btn" title="Usa la cola con seguimiento">Generar con cola (job)</button>
+</div>
+  </div>
+
+  <div id="gen-result" class="gen-result"></div>
+
+  <details class="tips">
+    <summary>Prompts de ejemplo para tatuajes</summary>
+    <ul>
+      <li><code>blackwork tattoo design, sacred geometry, high contrast, crisp edges, printable stencil</code></li>
+      <li><code>fine line floral tattoo, delicate linework, botanical illustration, minimalist, monoline</code></li>
+      <li><code>japanese irezumi dragon tattoo flash, bold outlines, traditional palette, dynamic flow</code></li>
+      <li><code>lettering tattoo, blackletter script, precise kerning, ornamental flourishes, vector-like</code></li>
+    </ul>
+  </details>
+</section>
+{% endblock %}

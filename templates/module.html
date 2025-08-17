@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="module">
+  <header class="module-header">
+    <h2><span class="modid">{{ "%02d"|format(mod.id) }}</span> {{ mod.title }}</h2>
+  </header>
+
+  {% for s in mod.sections %}
+  <section class="section">
+    <h3>{{ s.title }}</h3>
+    {% if s.get("params") %}
+      <table class="params">
+        <thead><tr><th>Parámetro</th><th>Valor / Rango</th><th>Notas</th></tr></thead>
+        <tbody>
+        {% for p in s.params %}
+          <tr><td>{{ p.name }}</td><td>{{ p.value }}</td><td>{{ p.notes }}</td></tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+    {% if s.get("bullets") %}
+      <ul class="bullets">
+        {% for b in s.bullets %}<li>{{ b }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% if s.get("content") %}
+      <p class="content">{{ s.content }}</p>
+    {% endif %}
+    {% if s.get("diagram") %}
+      <div class="diagram">[DIAGRAMA: {{ s.diagram }}]</div>
+    {% endif %}
+  </section>
+  {% endfor %}
+
+  {% if mod.get("tips") %}
+  <aside class="tips">
+    <h4>Tips</h4>
+    <ul>{% for t in mod.tips %}<li>{{ t }}</li>{% endfor %}</ul>
+  </aside>
+  {% endif %}
+</article>
+{% endblock %}

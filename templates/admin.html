@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="admin">
+  <h2>Editor del Manual (Admin)</h2>
+  <p>Autenticación básica mediante variables de entorno <code>ADMIN_USER</code>/<code>ADMIN_PASS</code>.</p>
+  <textarea id="admin-json" rows="24" style="width:100%">{{ data | tojson(indent=2) }}</textarea>
+  <div style="margin-top:10px">
+    <button id="save-admin">💾 Guardar</button>
+  </div>
+  <div id="admin-msg" style="margin-top:8px;"></div>
+</section>
+<script>
+document.getElementById("save-admin").addEventListener("click", async () => {
+  try{
+    const raw = document.getElementById("admin-json").value;
+    const payload = {data: JSON.parse(raw)};
+    const res = await fetch("/admin", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    document.getElementById("admin-msg").textContent = data.ok ? "✅ Guardado" : ("❌ " + (data.error||"Error"));
+  }catch(e){
+    document.getElementById("admin-msg").textContent = "❌ " + e.message;
+  }
+});
+</script>
+{% endblock %}

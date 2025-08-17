@@ -1,0 +1,14 @@
+version: "3.9"
+services:
+  tattoo_manual:
+    build: .
+    ports: ["5000:5000"]
+    env_file: [.env]
+    volumes:
+      - .:/app
+    # Para GPU (si usas NVIDIA Container Toolkit), descomenta:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - capabilities: ["gpu"]

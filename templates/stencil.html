@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="stencil">
+  <h2>Conversor a Stencil (OpenCV)</h2>
+  <p>Sube una imagen (referencia/boceto) y conviértela en un stencil en blanco/negro para imprimir.</p>
+  <input id="file" type="file" accept="image/*">
+  <button id="make-stencil">Generar Stencil</button>
+  <div id="stencil-out" style="margin-top:10px"></div>
+</section>
+<script>
+const toDataURL = (file) => new Promise((res, rej)=>{
+  const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file);
+});
+document.getElementById("make-stencil").addEventListener("click", async () => {
+  const f = document.getElementById("file").files[0];
+  if(!f){ alert("Carga una imagen"); return; }
+  const dataURL = await toDataURL(f);
+  const out = document.getElementById("stencil-out");
+  out.textContent = "Procesando…";
+  const res = await fetch("/api/stencil", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({image: dataURL})});
+  const data = await res.json();
+  if(res.ok){
+    out.innerHTML = `<p>✅ Listo</p><img src="${data.url}" style="max-width:100%;border:1px solid var(--border);border-radius:10px">`;
+  } else {
+    out.textContent = "❌ " + (data.error || "Error");
+  }
+});
+</script>
+{% endblock %}

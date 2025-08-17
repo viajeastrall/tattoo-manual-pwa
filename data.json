@@ -1,0 +1,572 @@
+{
+  "modules": [
+    {
+      "id": 1,
+      "title": "Filosofía, Historia y Ética",
+      "sections": [
+        {
+          "title": "Propósito del tatuador",
+          "bullets": [
+            "Artista + técnico + garante de la salud del cliente.",
+            "Comunicación clara de expectativas; consentimiento informado."
+          ]
+        },
+        {
+          "title": "Historia (síntesis)",
+          "content": "De prácticas rituales en Polinesia, Japón y pueblos indígenas al lenguaje visual contemporáneo."
+        },
+        {
+          "title": "Ética profesional",
+          "bullets": [
+            "Evitar apropiación cultural; consulta cuando el motivo sea sagrado.",
+            "No tatuar bajo sustancias, en condiciones médicas de riesgo o a menores sin requisitos legales.",
+            "Confidencialidad y autorización de imagen por escrito."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Anatomía de la Piel, Fisiología y Dolor",
+      "sections": [
+        {
+          "title": "Capas y profundidad objetivo",
+          "content": "Epidermis → Dermis (objetivo 1.0–2.0 mm) → Hipodermis.",
+          "diagram": "profundidad-piel"
+        },
+        {
+          "title": "Cicatrización",
+          "bullets": [
+            "Días 1–3: fase inflamatoria.",
+            "Días 4–14: proliferativa (rebrota epidermis).",
+            "Semanas 3–8: maduración del color."
+          ]
+        },
+        {
+          "title": "Dolor por zonas (orientativo)",
+          "bullets": [
+            "90–95%: costillas, esternón, columna, codos/rodillas.",
+            "80–90%: manos/dedos, pies/tobillos, cuello.",
+            "60–75%: abdomen, espalda baja.",
+            "45–60%: hombro/deltoides, muslo/glúteo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Bioseguridad Internacional y Cumplimiento",
+      "sections": [
+        {
+          "title": "EPI y barreras",
+          "bullets": [
+            "Nitrilo, mascarilla, protección ocular, delantal impermeable.",
+            "Barreras plásticas en máquina, cables, botellas; campos estériles."
+          ]
+        },
+        {
+          "title": "Esterilización/Desinfección",
+          "bullets": [
+            "Consumibles estériles desechables preferibles.",
+            "Si reutilizables: ultrasónico + autoclave con indicadores.",
+            "Desinfectantes grado hospitalario (respetar tiempo de contacto)."
+          ]
+        },
+        {
+          "title": "Residuos y documentación",
+          "bullets": [
+            "Contenedor punzocortantes y bolsa bioinfecciosa.",
+            "Trazabilidad de tintas (lote/caducidad).",
+            "Consentimiento, aftercare escrito."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Herramientas, Agujas, Tintas y Calibración",
+      "sections": [
+        {
+          "title": "Máquinas",
+          "content": "Bobina (línea/packing contundente), rotativa (sombras/realismo), pen (ergonómica, precisa)."
+        },
+        {
+          "title": "Parámetros base",
+          "params": [
+            {
+              "name": "Stroke (recorrido)",
+              "value": "2.5–3.0 mm sombras/dot; 3.0–3.5 mm línea/sombras; 3.5–4.2 mm línea firme/packing",
+              "notes": "Ajustar por equipo y piel."
+            },
+            {
+              "name": "Voltaje (referencia)",
+              "value": "5.5–7.0 V sombras/dot; 6.5–8.5 V líneas/packing",
+              "notes": "Ajustar por sonido/feedback de la piel."
+            }
+          ]
+        },
+        {
+          "title": "Agujas/cartuchos",
+          "bullets": [
+            "Diámetros: 0.25 (extra fino), 0.30 (fino), 0.35 (estándar).",
+            "Taper: corto/medio/largo.",
+            "Agrupaciones: RL, RS, M1/M2, CM, 1RL."
+          ]
+        },
+        {
+          "title": "Tintas y mezclas",
+          "bullets": [
+            "Negro de línea vs negro de sombra.",
+            "Greywash 4–6 copas (1:1, 1:3, 1:5, 1:8, 1:12).",
+            "Registrar lotes/caducidad; marcas certificadas."
+          ]
+        },
+        {
+          "title": "SOP de montaje",
+          "bullets": [
+            "Limpieza y barreras.",
+            "Preparar máquinas y agujas sin romper esterilidad.",
+            "Copas etiquetadas y campo estéril.",
+            "Rasurado, jabón verde y antiséptico.",
+            "Stencil: secado 10–15 min sin tocar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Técnica Base (Control de Mano y Piel)",
+      "sections": [
+        {
+          "title": "Fundamentos",
+          "bullets": [
+            "Ángulo ~45°. Profundidad constante.",
+            "Tensión de piel a 3 puntos.",
+            "Evitar repasar en húmedo; retoca en seco."
+          ]
+        },
+        {
+          "title": "Movimientos",
+          "bullets": [
+            "Línea: trazo continuo.",
+            "Packing: microcírculos o ida/vuelta con solape 50–70%.",
+            "Sombras: whip/péndulo/circular suave.",
+            "Dotwork: ritmo uniforme, voltaje bajo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Estilos y Técnicas (detalle profesional)",
+      "sections": [
+        {
+          "title": "Tradicional / Old School",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "7–14RL; 9–15M1",
+              "notes": "Línea firme, bloques de color."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "3.8–4.2 mm; 7.5–9 V",
+              "notes": "Alto contraste."
+            }
+          ]
+        },
+        {
+          "title": "Neo Tradicional",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "7–9RL; 9–13CM; 9–13M1",
+              "notes": "Veladuras y valores."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "3.5–4.0 mm; 7–8.5 V",
+              "notes": "Contorno sensible."
+            }
+          ]
+        },
+        {
+          "title": "Realismo (B&Grey/Color)",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "3–5RL; 7–17CM; 9–15M1",
+              "notes": "Capas finas."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "2.8–3.5 mm; 5.5–7 V",
+              "notes": "Whip/péndulo."
+            }
+          ]
+        },
+        {
+          "title": "Microrealismo / Fine Line",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "1–3RL (0.25–0.30; taper largo)",
+              "notes": "Extrema precisión."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "2.5–3.0 mm; bajo",
+              "notes": "Trauma mínimo."
+            }
+          ]
+        },
+        {
+          "title": "Blackwork / Blackout",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "15–45M1/M2; 9–14RL bordes",
+              "notes": "Secciones uniformes."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "3.8–4.2 mm; 7.5–9 V",
+              "notes": "Hidratación y pausas."
+            }
+          ]
+        },
+        {
+          "title": "Dotwork / Geométrico / Ornamental",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "1–3RL; 7–11RS",
+              "notes": "Simetría y precisión."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "2.5–3.2 mm; bajo",
+              "notes": "Ritmo uniforme."
+            }
+          ]
+        },
+        {
+          "title": "Lettering",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "3–9RL; 7RS rellenos",
+              "notes": "Kerning y curvas S."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "3.5–4.0 mm; 6.5–8 V",
+              "notes": "Presión constante."
+            }
+          ]
+        },
+        {
+          "title": "Acuarela / Sketch / Ilustrativo",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "7–13CM/RS; 3–5RL gestos",
+              "notes": "Transparencias + anclajes negros."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "3.0–3.5 mm; 6.5–7.5 V",
+              "notes": "Capas controladas."
+            }
+          ]
+        },
+        {
+          "title": "Tribal / Polinesio / Maori",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "9–23M1/M2; 7–14RL",
+              "notes": "Flujo corporal y simetría."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "—; 7.5–9 V",
+              "notes": "Saturación sólida."
+            }
+          ]
+        },
+        {
+          "title": "Japonés (Irezumi)",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "7–14RL; 9–23M1/CM",
+              "notes": "Composición por paneles."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "—; 7–8.5 V",
+              "notes": "Fondos (olas/nubes) bien resueltos."
+            }
+          ]
+        },
+        {
+          "title": "Biomecánico / Bio-orgánico",
+          "params": [
+            {
+              "name": "Agujas",
+              "value": "7–15M1/CM; 3–7RL",
+              "notes": "Volúmenes y luz."
+            },
+            {
+              "name": "Stroke/Voltaje",
+              "value": "—; 6.5–8 V",
+              "notes": "Contrastes fuertes."
+            }
+          ]
+        },
+        {
+          "title": "New School / Anime / Minimalista / Trash Polka / Chicano",
+          "content": "Parámetros variables por pieza, priorizar legibilidad y contraste en el tiempo."
+        },
+        {
+          "title": "Cover-up (camuflaje)",
+          "content": "Elevar valor, complejidad y rediseñar siluetas. A veces precisa 2+ sesiones o láser previo."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Flujo Operativo de Sesión (SOP)",
+      "sections": [
+        {
+          "title": "Secuencia",
+          "bullets": [
+            "Consulta → Diseño → Preparación → Stencil → Ejecución → Cierre → Aftercare → Seguimiento."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Pre-cuidado y Aftercare (cliente)",
+      "sections": [
+        {
+          "title": "Antes",
+          "bullets": [
+            "Dormir/comer bien; sin alcohol/anticoagulantes 24–48 h.",
+            "Ropa adecuada; piel hidratada (no cremas grasas el día D)."
+          ]
+        },
+        {
+          "title": "Después",
+          "bullets": [
+            "Lavar suave 2×/día; secar a toques.",
+            "Capa fina de crema 5–7 días.",
+            "Sin piscina/sauna/sol 3–4 semanas; SPF tras curación.",
+            "No rascar; signos de alarma → derivar."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "title": "Gestión de Estudio Elite",
+      "sections": [
+        {
+          "title": "Claves",
+          "bullets": [
+            "Branding/experiencia: iluminación, música, aroma no irritante.",
+            "Legal y protección de datos; contratos y cesión de imagen.",
+            "Depósitos y políticas claras; registros y mantenimiento.",
+            "Marketing ético: fotografía fidedigna; formación continua."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "title": "Color, Legibilidad y Envejecimiento",
+      "sections": [
+        {
+          "title": "Fitzpatrick I–VI",
+          "content": "En piel oscura prioriza contraste/negativos; colores claros pierden visibilidad."
+        },
+        {
+          "title": "Legibilidad en el tiempo",
+          "bullets": [
+            "Negro como ancla; blancos solo acentos.",
+            "UV/sol degradan; SPF constante.",
+            "Líneas finas engrosan visualmente: deja respiración."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "title": "Solución de Problemas (Troubleshooting)",
+      "sections": [
+        {
+          "title": "Frecuentes",
+          "bullets": [
+            "Blowout → bajar profundidad/velocidad; no repasar en fresco.",
+            "Banding en sombras → aumentar solape; controlar tempo/ángulo.",
+            "Parches opacos → veladuras y pausas para hidratar.",
+            "Alergia/Infección → suspender y derivar si hay signos sistémicos."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "title": "Plan de Práctica (0–12 meses)",
+      "sections": [
+        {
+          "title": "Ruta",
+          "bullets": [
+            "0–2 m: hojas de líneas; RL 3–9.",
+            "3–5 m: barras de greywash; CM.",
+            "6–8 m: packing color; lettering con guías.",
+            "9–12 m: proyectos medianos; timing y fotografía."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Tiempos y Curación por Estilo",
+      "sections": [
+        {
+          "title": "Orientativo (pieza mediana)",
+          "bullets": [
+            "Fine line/micro: 1–2 h | 2–3 sem.",
+            "Tradicional: 2–4 h | 3–4 sem.",
+            "Realismo: 4–8 h | 4–6 sem.",
+            "Blackout: 6–12 h (multi) | 6–8 sem.",
+            "Dot/Geom: 2–6 h | 3–5 sem."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Marcas y Proveedores (referencial)",
+      "sections": [
+        {
+          "title": "Listas",
+          "bullets": [
+            "Máquinas: FK Irons, Bishop, Cheyenne, Inkjecta.",
+            "Agujas: Kwadron, Cheyenne Safety, Envy.",
+            "Tintas: Eternal, Intenze, World Famous, Dynamic.",
+            "Fuentes: Critical, Eikon, Cheyenne PU.",
+            "Aftercare: Hustle Butter, Bepanthen, Tattoogoo."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Inventario Maestro de Estudio",
+      "sections": [
+        {
+          "title": "Checklist",
+          "bullets": [
+            "Máquinas (línea/sombra/color) + repuestos; cables/pedal de calidad.",
+            "Agujas/cartuchos surtidos (diámetros/tapers).",
+            "Consumibles: guantes, films, copas, papel, rasuradoras, toallas.",
+            "Químicos: jabón verde, antiséptico, desinfectante hospitalario.",
+            "Bioseguridad: autoclave/ultrasónico, sharps, bolsas rojas.",
+            "Mobiliario: camilla, silla ergonómica, lámparas regulables.",
+            "Documentación: consentimientos, aftercare, fichas técnicas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Stencil, Mano Alzada y Zonas Especiales",
+      "sections": [
+        {
+          "title": "Stencil (proceso)",
+          "bullets": [
+            "Limpiar y secar la piel; solución fina y uniforme.",
+            "Transferir sin arrastrar; secado 10–15 min.",
+            "Evitar cremas aceitosas; reforzar marcas clave."
+          ]
+        },
+        {
+          "title": "Mano alzada",
+          "content": "Marcadores quirúrgicos; mapa de flujo anatómico; tempo pausado."
+        },
+        {
+          "title": "Zonas difíciles",
+          "bullets": [
+            "Manos/dedos: líneas más robustas; packing extra; avisar retoques.",
+            "Pies/tobillos: roce de calzado; curación lenta.",
+            "Cuello/cara: técnica ultra suave; cuidado legal."
+          ]
+        }
+      ]
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Autoclave",
+      "definition": "Esterilización por vapor a presión para material reutilizable."
+    },
+    {
+      "term": "EPI",
+      "definition": "Equipo de Protección Individual (guantes, mascarilla, etc.)."
+    },
+    {
+      "term": "Fitzpatrick",
+      "definition": "Clasificación de tipo de piel I–VI según respuesta al sol."
+    },
+    {
+      "term": "Greywash",
+      "definition": "Dilución de tinta negra en diferentes proporciones para sombras."
+    },
+    {
+      "term": "Packing",
+      "definition": "Saturación sólida de color/negro en la piel."
+    },
+    {
+      "term": "Stroke",
+      "definition": "Recorrido de la máquina (mm)."
+    },
+    {
+      "term": "Taper",
+      "definition": "Afilado/longitud de la punta de la aguja."
+    },
+    {
+      "term": "Blowout",
+      "definition": "Difusión subdérmica del pigmento por exceso de profundidad/trauma."
+    },
+    {
+      "term": "Kerning",
+      "definition": "Espaciado tipográfico entre caracteres (lettering)."
+    }
+  ],
+  "checklists": {
+    "Apertura": [
+      "Superficies limpias y secas; colocar barreras plásticas.",
+      "Copas y soluciones preparadas y etiquetadas (B, GW1…GW6).",
+      "EPI completo y botiquín accesible.",
+      "Revisión de caducidades y lotes (tintas/agujas)."
+    ],
+    "Durante": [
+      "Cambio de guantes por fase; barreras íntegras.",
+      "Trazabilidad de tintas (registro lote/caducidad).",
+      "Hidratación de la piel y pausas programadas."
+    ],
+    "Cierre": [
+      "Retirar barreras con técnica limpia; desinfectar con tiempo de contacto.",
+      "Gestión de residuos (punzocortantes/bioinfecciosos).",
+      "Registro final de sesión y aftercare entregado."
+    ],
+    "Emergencias": [
+      "Corte/punción: lavar, desinfectar, reportar.",
+      "Exposición biológica: protocolo inmediato y contacto sanitario."
+    ]
+  }
+}

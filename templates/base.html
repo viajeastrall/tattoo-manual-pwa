@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Manual Datura Lab Ink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Open+Sans:wght@400;500&family=Fira+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.webmanifest') }}">
+  <meta name="theme-color" content="#e53935">
+</head>
+<body class="theme light">
+  <aside id="sidebar">
+    <div class="brand">
+      <span class="logo">✦</span>
+      <div>
+        <h1>Datura Lab Ink</h1>
+        <small>Manual Profesional – Elite</small>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <input id="global-search" type="search" placeholder="Buscar en módulos & glosario…">
+      <div class="row">
+        <label style="display:flex;gap:6px;align-items:center;margin:6px 0;">
+          <input id="semantic-toggle" type="checkbox"> Semántica
+        </label>
+      </div>
+      <button id="search-btn">Buscar</button>
+      <div id="search-results" class="search-results"></div>
+    </div>
+
+    <nav class="modules">
+      {% for m in data.modules %}
+      <a class="module-link {% if mod and mod.id==m.id %}active{% endif %}" href="{{ url_for('module_view', module_id=m.id) }}">
+        <span class="idx">{{ "%02d"|format(m.id) }}</span>
+        <span class="title">{{ m.title }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+
+    <div class="side-links">
+      <a href="{{ url_for('index') }}">🏠 Inicio</a>
+      <a href="{{ url_for('glossary_view') }}">📚 Glosario</a>
+      <a href="{{ url_for('checklists_view') }}">✅ Checklists</a>
+      <a href="{{ url_for('images_view') }}">🎨 Generador (IA)</a>
+      <a href="{{ url_for('calculators_view') }}">🧮 Calculadoras</a>
+      <a href="/admin">🛠️ Admin (JSON)</a>
+      <a href="/export/pdf">🖨️ Exportar PDF</a>
+      <a href="{{ url_for('stencil_page') }}">🧻 Stencil (OpenCV)</a>
+    </div>
+
+    <footer class="sidebar-footer">
+      <button id="toggle-theme" title="Modo claro/oscuro">🌗 Modo</button>
+      <button id="print-page" title="Imprimir / PDF">🖨️ Imprimir</button>
+    </footer>
+  </aside>
+
+  <main id="content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <div id="tools-drawer">
+    <div class="tool">
+      <h3>Calculadora de Voltaje</h3>
+      <label>Estilo
+        <select id="style-select">
+          <option>Fine Line</option>
+          <option>Microrealismo</option>
+          <option>Realismo</option>
+          <option>Tradicional</option>
+          <option>Neo Tradicional</option>
+          <option>Blackwork</option>
+          <option>Blackout</option>
+          <option>Dotwork</option>
+          <option>Geométrico</option>
+          <option>Lettering</option>
+          <option>Acuarela</option>
+          <option>Sketch</option>
+          <option>Tribal</option>
+          <option>Polinesio</option>
+          <option>Japonés</option>
+          <option>Biomecánico</option>
+          <option>Chicano</option>
+          <option>Trash Polka</option>
+          <option>Cover-up</option>
+        </select>
+      </label>
+      <label>Tipo de piel
+        <select id="skin-select">
+          <option value="thin">Fina/Delicada</option>
+          <option value="normal" selected>Normal</option>
+          <option value="thick">Gruesa/Dura</option>
+        </select>
+      </label>
+      <button id="calc-btn">Calcular</button>
+      <div id="calc-output" class="calc-output"></div>
+    </div>
+
+    <div class="tool">
+      <h3>Notas rápidas</h3>
+      <textarea id="scratchpad" rows="6" placeholder="Escribe tus notas. Se guardan en este navegador."></textarea>
+      <div class="hint">💾 Se guarda automáticamente (LocalStorage).</div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', ()=> navigator.serviceWorker.register('/static/sw.js').catch(()=>{}));
+  }
+  </script>
+</body>
+</html>

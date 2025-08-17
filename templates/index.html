@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="welcome">
+  <h2>Manual Profesional de Tatuaje – Edición Elite Mundial</h2>
+  <p class="tagline">Estándares internacionales | Minimalista, preciso y 100 % funcional.</p>
+
+  <div class="cta-grid">
+    <a class="cta" href="{{ url_for('module_view', module_id=1) }}">Comenzar en Módulo 1</a>
+    <a class="cta" href="{{ url_for('glossary_view') }}">Abrir Glosario</a>
+    <a class="cta" href="{{ url_for('checklists_view') }}">Checklists Operativos</a>
+  </div>
+
+  <article class="intro">
+    <h3>Cómo usar este manual</h3>
+    <ol>
+      <li>Lee los módulos en orden: van desde fundamentos, bioseguridad y técnica, hasta estilos y operación del estudio.</li>
+      <li>Usa la calculadora de voltaje para arrancar con parámetros seguros y ajusta por feedback de la piel/sonido.</li>
+      <li>Aplica las checklists para apertura, operación y cierre del turno. Imprime si lo prefieres.</li>
+      <li>Consulta el glosario: todo término técnico aparece definido.</li>
+    </ol>
+  </article>
+</section>
+{% endblock %}

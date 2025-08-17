@@ -1,0 +1,238 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="calculators">
+  <h2>Calculadoras Profesionales</h2>
+  <p class="tagline">Herramientas para optimizar tu flujo de trabajo.</p>
+  
+  <div class="calc-tabs">
+    <button class="tab-btn active" onclick="showTab('greywash')">Greywash</button>
+    <button class="tab-btn" onclick="showTab('session')">Estimador de Sesión</button>
+    <button class="tab-btn" onclick="showTab('cost')">Calculadora de Costo</button>
+    <button class="tab-btn" onclick="showTab('practice')">Diseños de Práctica</button>
+  </div>
+
+  <!-- Calculadora de Greywash -->
+  <div id="greywash-tab" class="calc-tab active">
+    <h3>Calculadora de Greywash</h3>
+    <div class="calc-form">
+      <label>Volumen base (ml)
+        <input type="number" id="volume-input" value="10" min="1" max="50">
+      </label>
+      <label>Número de copas
+        <input type="number" id="cups-input" value="6" min="3" max="7">
+      </label>
+      <button onclick="calculateGreywash()">Calcular</button>
+    </div>
+    <div id="greywash-result" class="calc-result"></div>
+  </div>
+
+  <!-- Estimador de Sesión -->
+  <div id="session-tab" class="calc-tab">
+    <h3>Estimador de Sesión</h3>
+    <div class="calc-form">
+      <label>Estilo
+        <select id="style-select">
+          <option value="fine_line">Fine Line</option>
+          <option value="microrealismo">Microrealismo</option>
+          <option value="realismo">Realismo</option>
+          <option value="tradicional">Tradicional</option>
+          <option value="neo_tradicional">Neo Tradicional</option>
+          <option value="blackwork">Blackwork</option>
+          <option value="blackout">Blackout</option>
+          <option value="dotwork">Dotwork</option>
+          <option value="geometric">Geométrico</option>
+          <option value="lettering">Lettering</option>
+          <option value="tribal">Tribal</option>
+          <option value="japanese">Japonés</option>
+        </select>
+      </label>
+      <label>Tamaño
+        <select id="size-select">
+          <option value="S">S (5x5 cm)</option>
+          <option value="M" selected>M (10x10 cm)</option>
+          <option value="L">L (15x15 cm)</option>
+          <option value="XL">XL (20x20+ cm)</option>
+        </select>
+      </label>
+      <label>Complejidad (1-5)
+        <input type="number" id="complexity-input" value="3" min="1" max="5">
+      </label>
+      <label>Zona del cuerpo
+        <select id="area-select">
+          <option value="brazo" selected>Brazo</option>
+          <option value="antebrazo">Antebrazo</option>
+          <option value="hombro">Hombro</option>
+          <option value="pecho">Pecho</option>
+          <option value="costilla">Costilla</option>
+          <option value="espalda">Espalda</option>
+          <option value="pierna">Pierna</option>
+          <option value="pantorrilla">Pantorrilla</option>
+          <option value="mano">Mano</option>
+          <option value="pie">Pie</option>
+          <option value="cara">Cara</option>
+          <option value="cuello">Cuello</option>
+        </select>
+      </label>
+      <button onclick="estimateSession()">Estimar</button>
+    </div>
+    <div id="session-result" class="calc-result"></div>
+  </div>
+
+  <!-- Calculadora de Costo -->
+  <div id="cost-tab" class="calc-tab">
+    <h3>Calculadora de Costo</h3>
+    <div class="calc-form">
+      <label>Tiempo estimado (horas)
+        <input type="number" id="time-input" value="2" min="0.5" max="12" step="0.5">
+      </label>
+      <label>Tarifa por hora ($)
+        <input type="number" id="rate-input" value="100" min="50" max="500">
+      </label>
+      <label>Bonificación complejidad (%)
+        <input type="number" id="bonus-input" value="0" min="0" max="50">
+      </label>
+      <button onclick="calculateCost()">Calcular</button>
+    </div>
+    <div id="cost-result" class="calc-result"></div>
+  </div>
+
+  <!-- Diseños de Práctica -->
+  <div id="practice-tab" class="calc-tab">
+    <h3>Diseños de Práctica</h3>
+    <div id="practice-result" class="calc-result"></div>
+  </div>
+</section>
+
+<script>
+function showTab(tabName) {
+  // Ocultar todas las pestañas
+  document.querySelectorAll('.calc-tab').forEach(tab => tab.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+  
+  // Mostrar pestaña seleccionada
+  document.getElementById(tabName + '-tab').classList.add('active');
+  event.target.classList.add('active');
+  
+  // Cargar datos si es la pestaña de práctica
+  if (tabName === 'practice') {
+    loadPracticeDesigns();
+  }
+}
+
+async function calculateGreywash() {
+  const volume = document.getElementById('volume-input').value;
+  const cups = document.getElementById('cups-input').value;
+  const resultDiv = document.getElementById('greywash-result');
+  
+  try {
+    const response = await fetch(`/api/calculate-greywash?volume=${volume}&cups=${cups}`);
+    const data = await response.json();
+    
+    let html = '<h4>Proporciones de Greywash:</h4><div class="greywash-grid">';
+    data.forEach(cup => {
+      html += `
+        <div class="greywash-cup">
+          <strong>${cup.name}</strong><br>
+          <small>${cup.description}</small><br>
+          <span class="ratio">${cup.ratio}</span><br>
+          <span class="volumes">${cup.black_ml}ml negro + ${cup.water_ml}ml agua</span><br>
+          <span class="total">Total: ${cup.total_ml}ml</span>
+        </div>
+      `;
+    });
+    html += '</div>';
+    
+    resultDiv.innerHTML = html;
+  } catch (error) {
+    resultDiv.innerHTML = `❌ Error: ${error.message}`;
+  }
+}
+
+async function estimateSession() {
+  const style = document.getElementById('style-select').value;
+  const size = document.getElementById('size-select').value;
+  const complexity = document.getElementById('complexity-input').value;
+  const area = document.getElementById('area-select').value;
+  const resultDiv = document.getElementById('session-result');
+  
+  try {
+    const response = await fetch(`/api/estimate-session?style=${style}&size=${size}&complexity=${complexity}&area=${area}`);
+    const data = await response.json();
+    
+    resultDiv.innerHTML = `
+      <div class="session-estimate">
+        <h4>Estimación de Sesión:</h4>
+        <p><strong>Tiempo estimado:</strong> ${data.estimated_time} horas</p>
+        <p><strong>Sesiones recomendadas:</strong> ${data.recommended_sessions}</p>
+        <p><strong>Duración por sesión:</strong> ${data.session_duration} horas</p>
+        <p><strong>Tiempo de curación:</strong> ${data.healing_time} semanas</p>
+        <p><strong>Estilo:</strong> ${data.style}</p>
+        <p><strong>Tamaño:</strong> ${data.size}</p>
+        <p><strong>Complejidad:</strong> ${data.complexity}/5</p>
+        <p><strong>Zona:</strong> ${data.body_area}</p>
+      </div>
+    `;
+  } catch (error) {
+    resultDiv.innerHTML = `❌ Error: ${error.message}`;
+  }
+}
+
+async function calculateCost() {
+  const time = document.getElementById('time-input').value;
+  const rate = document.getElementById('rate-input').value;
+  const bonus = document.getElementById('bonus-input').value;
+  const resultDiv = document.getElementById('cost-result');
+  
+  try {
+    const response = await fetch(`/api/calculate-cost?time=${time}&rate=${rate}&bonus=${bonus}`);
+    const data = await response.json();
+    
+    resultDiv.innerHTML = `
+      <div class="cost-breakdown">
+        <h4>Desglose de Costo:</h4>
+        <p><strong>Costo base:</strong> $${data.base_cost}</p>
+        <p><strong>Bonificación complejidad:</strong> $${data.complexity_bonus}</p>
+        <p><strong>Costo total:</strong> $${data.total_cost}</p>
+        <p><strong>Tarifa por hora:</strong> $${data.rate_per_hour}</p>
+        <p><strong>Horas estimadas:</strong> ${data.estimated_hours}</p>
+      </div>
+    `;
+  } catch (error) {
+    resultDiv.innerHTML = `❌ Error: ${error.message}`;
+  }
+}
+
+async function loadPracticeDesigns() {
+  const resultDiv = document.getElementById('practice-result');
+  
+  try {
+    const response = await fetch('/api/practice-designs');
+    const data = await response.json();
+    
+    let html = '<div class="practice-grid">';
+    for (const [key, design] of Object.entries(data)) {
+      html += `
+        <div class="practice-category">
+          <h4>${design.name}</h4>
+          <p><strong>Agujas:</strong> ${design.needles.join(', ')}</p>
+          <p><strong>Voltaje:</strong> ${design.voltage}</p>
+          <p><strong>Tiempo:</strong> ${design.practice_time}</p>
+          <ul>
+            ${design.exercises.map(ex => `<li>${ex}</li>`).join('')}
+          </ul>
+        </div>
+      `;
+    }
+    html += '</div>';
+    
+    resultDiv.innerHTML = html;
+  } catch (error) {
+    resultDiv.innerHTML = `❌ Error: ${error.message}`;
+  }
+}
+
+// Cargar calculadora de greywash por defecto
+document.addEventListener('DOMContentLoaded', calculateGreywash);
+</script>
+{% endblock %}
+
